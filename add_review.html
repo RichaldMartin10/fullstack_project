@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Review - Verse & Verdict</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <!-- Populated by JS -->
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <div class="overlay"></div>
+        <video autoplay muted loop id="background-video">
+            <source src="video2.mp4" type="video/mp4">
+        </video>
+
+        <div class="auth-container" style="max-width: 600px;">
+            <h1>Add Music Review</h1>
+            
+            <div id="msg" class="alert" style="display: none;"></div>
+
+            <form id="review-form">
+                <div class="input-group">
+                    <input type="text" id="title" placeholder="Song/Album Title" required>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="year" placeholder="Release Year" required>
+                </div>
+                <div class="input-group">
+                    <input type="url" id="poster" placeholder="Poster/Cover URL (Optional)">
+                </div>
+                <div class="input-group">
+                    <input type="number" id="rating" placeholder="Rating (0-5)" min="0" max="5" step="0.1" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="review" placeholder="Your Review..." rows="5" style="width: 100%; padding: 1rem; background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: 'Outfit', sans-serif; outline: none;"></textarea>
+                </div>
+                <button type="submit">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Protect Route
+        Auth.requireAuth();
+        document.addEventListener('DOMContentLoaded', UI.updateNav);
+
+        document.getElementById('review-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const reviewData = {
+                title: document.getElementById('title').value,
+                year: document.getElementById('year').value,
+                poster_url: document.getElementById('poster').value,
+                rating: document.getElementById('rating').value,
+                review_text: document.getElementById('review').value
+            };
+            
+            const result = Data.addReview(reviewData);
+            
+            const msgDiv = document.getElementById('msg');
+            if (result.success) {
+                msgDiv.className = 'alert alert-success';
+                msgDiv.textContent = 'Review added successfully!';
+                msgDiv.style.display = 'block';
+                document.getElementById('review-form').reset();
+            } else {
+                msgDiv.className = 'alert alert-error';
+                msgDiv.textContent = result.message;
+                msgDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Verse & Verdict</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <!-- Populated by JS -->
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <div class="overlay"></div>
+        <video autoplay muted loop id="background-video">
+            <source src="video2.mp4" type="video/mp4">
+        </video>
+
+        <div class="auth-container">
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Login to continue your journey</p>
+
+            <div id="error-msg" class="alert alert-error" style="display: none;"></div>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="register.html">Register here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', UI.updateNav);
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const result = Auth.login(username, password);
+            
+            if (result.success) {
+                window.location.href = 'index.html';
+            } else {
+                const errorDiv = document.getElementById('error-msg');
+                errorDiv.textContent = result.message;
+                errorDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
